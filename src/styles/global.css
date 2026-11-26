@@ -1168,8 +1168,12 @@ details summary {
   padding: 7px 10px;
   color: var(--muted);
 }
+.period-select select,
+.period-select option {
+  background-color: var(--surface);
+  color: var(--text);
+}
 .period-select select {
-  background: none;
   border: 0;
   width: auto;
   padding: 0;

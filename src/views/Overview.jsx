@@ -8,12 +8,13 @@ import {
   summarize,
   todayISO,
 } from "../domain/wellbeing";
-export function PeriodSelect({ days, setDays }) {
+export function PeriodSelect({ days, setDays, custom = false }) {
   return (
     <label className="period-select">
       <Icon name="CalendarDays" size={17} />
       <span className="sr-only">Período de visualização</span>
-      <select value={days} onChange={(e) => setDays(Number(e.target.value))}>
+      <select value={custom ? "custom" : days} onChange={(e) => setDays(Number(e.target.value))}>
+        {custom && <option value="custom" disabled>Intervalo personalizado</option>}
         <option value="7">Últimos 7 dias</option>
         <option value="14">Últimos 14 dias</option>
         <option value="30">Últimos 30 dias</option>
@@ -275,7 +276,11 @@ export function History({ records, days, setDays, onEdit, onDelete }) {
   const [metric, setMetric] = useState("mood"),
     [from, setFrom] = useState(""),
     [to, setTo] = useState("");
-  const dateError = from && to && from > to;
+  const today = todayISO();
+  const custom = Boolean(from || to);
+  let dateError = "";
+  if (from > today || to > today) dateError = "Escolha datas até hoje.";
+  else if (from && to && from > to) dateError = "A data inicial deve ser anterior ou igual à final.";
   const rows =
     from || to
       ? records
@@ -293,6 +298,7 @@ export function History({ records, days, setDays, onEdit, onDelete }) {
       >
         <PeriodSelect
           days={days}
+          custom={custom}
           setDays={(v) => {
             setDays(v);
             setFrom("");
@@ -303,7 +309,7 @@ export function History({ records, days, setDays, onEdit, onDelete }) {
       <section className="card chart-card">
         <div className="card-heading">
           <h2>Evolução dos registros</h2>
-          <span className="soft-tag">{rows.length} momentos</span>
+          {!dateError && <span className="soft-tag">{rows.length} momentos</span>}
         </div>
         <div className="history-filters">
           <label>
@@ -311,7 +317,7 @@ export function History({ records, days, setDays, onEdit, onDelete }) {
             <input
               type="date"
               value={from}
-              max={todayISO()}
+              max={today}
               onChange={(e) => setFrom(e.target.value)}
             />
           </label>
@@ -320,7 +326,7 @@ export function History({ records, days, setDays, onEdit, onDelete }) {
             <input
               type="date"
               value={to}
-              max={todayISO()}
+              max={today}
               onChange={(e) => setTo(e.target.value)}
             />
           </label>
@@ -338,7 +344,7 @@ export function History({ records, days, setDays, onEdit, onDelete }) {
         </div>
         {dateError ? (
           <p role="alert" className="field-error">
-            A data inicial deve ser anterior à final.
+            {dateError}
           </p>
         ) : (
           <>
@@ -378,7 +384,7 @@ export function History({ records, days, setDays, onEdit, onDelete }) {
           <h2>Todos os momentos do período</h2>
           <Icon name="CalendarDays" />
         </div>
-        {!rows.length || dateError ? (
+        {dateError ? null : !rows.length ? (
           <Empty
             title="Nenhum registro neste período"
             text="Experimente outro intervalo ou comece com um novo check-in."

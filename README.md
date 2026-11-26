@@ -30,7 +30,7 @@ As atividades do MindTrack foram organizadas no GitHub Projects, com acompanhame
 | --- | --- |
 | Requisitos de usuário | [Funcionais](Requisitos%20de%20Usuário/RF.md) · [Não funcionais](Requisitos%20de%20Usuário/RNF.md) · [Histórias e critérios de aceitação](Requisitos%20de%20Usuário/HistoriasUsuario.md) |
 | Histórias com IA e estimativas | [Registro da atividade com IA](Requisitos%20de%20Usuário/Prompt-Historias-Usuarios.pdf) · [Ata de Planning Poker](Requisitos%20de%20Usuário/Ata_Planning_Poker.md) |
-| Inspeção | [Revisão do MindTrack recebida da Velvet Requiem](Requisitos%20de%20Usuário/Inspecao_Recebida.pdf) |
+| Inspeção | [Inspeção recebida da Velvet Requiem](Requisitos%20de%20Usuário/Inspecao_Recebida.pdf) · [Inspeção realizada sobre a CodeLab](Requisitos%20de%20Usuário/Inspecao_Realizada.pdf) |
 | Modelagem | [Projeto do Astah](Requisitos%20de%20Sistema/MindTrack_Modelagem_Conceitual.asta) · [Localizar os três casos descritos](Requisitos%20de%20Sistema/README.md) |
 | Prototipação | [Fluxos e acesso](Prototipação/README.md) |
 
