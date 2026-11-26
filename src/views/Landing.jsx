@@ -67,13 +67,13 @@ export default function Landing({
                 <Icon name="ArrowRight" size={18} />
               </Button>
               <button className="demo-link" onClick={onDemo}>
-                <span className="play-icon">▷</span>Explorar demonstração
+                <span className="play-icon" aria-hidden="true">▷</span>Explorar demonstração
               </button>
             </div>
             <div className="hero-reassurance">
               <span>
                 <Icon name="LockKeyhole" size={15} />
-                Seus registros são privados
+                {import.meta.env.MODE === "prototype" ? "Protótipo com dados de teste" : "Seus registros são privados"}
               </span>
               <span>
                 <Icon name="Leaf" size={15} />
@@ -267,7 +267,7 @@ export default function Landing({
               ],
               [
                 "Quem pode ler meu diário?",
-                "Os registros são consultados na aplicação apenas pela conta que os criou. Não existe uma tela administrativa para ler diários. Como em qualquer sistema hospedado, a operação da infraestrutura exige controles técnicos e acesso restrito.",
+                "Cada conta vê seus próprios registros na interface. Na demonstração acadêmica, utilize somente dados de teste.",
               ],
               [
                 "Posso levar meus registros comigo?",

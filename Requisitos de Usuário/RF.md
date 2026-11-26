@@ -1,7 +1,7 @@
 # Requisitos Funcionais — MindTrack
 
 ## RF01 — Cadastro de usuário
-- **Descrição:** O sistema deve permitir que o usuário crie uma conta utilizando e-mail e senha.
+- **Descrição:** O sistema deve permitir que o usuário crie uma conta informando nome, e-mail, senha e aceite dos termos.
 - **Prioridade:** Alta
 - **Requisitos relacionados:** RNF01, RNF02
 
@@ -16,17 +16,17 @@
 - **Requisitos relacionados:** RNF02
 
 ## RF04 — Registro de check-in
-- **Descrição:** O sistema deve permitir que o usuário registre informações sobre seu bem-estar por meio de quatro indicadores obrigatórios: humor, utilizando uma escala de 1 a 5 com representações de expressões faciais; estresse, qualidade do sono e energia e disposição, utilizando escalas de 1 a 5 sem representações faciais. Também deve permitir informar, opcionalmente, a quantidade de minutos dedicados à atividade física e adicionar observações pessoais em um campo de texto livre.
+- **Descrição:** O sistema deve permitir que o usuário registre informações sobre seu bem-estar por meio de quatro indicadores obrigatórios: humor, utilizando uma escala de 1 a 5 com representações de expressões faciais; estresse, qualidade do sono e energia e disposição, utilizando escalas de 1 a 5 sem representações faciais. Também deve permitir informar, opcionalmente, a quantidade de minutos dedicados à atividade física (inteiro de 0 a 1.440) e adicionar observações pessoais em um campo de texto livre.
 - **Prioridade:** Alta
 - **Requisitos relacionados:** RNF02, RNF03, RNF05
 
 ## RF05 — Visualização do painel
-- **Descrição:** O sistema deve apresentar médias, humor mais recente e registros recentes do usuário.
+- **Descrição:** O sistema deve apresentar as médias de sono, estresse e energia no período selecionado (7, 14, 30 ou 90 dias), o humor do último check-in e os três registros mais recentes da conta.
 - **Prioridade:** Alta
 - **Requisitos relacionados:** RNF02, RNF03, RNF05
 
 ## RF06 — Consulta ao histórico
-- **Descrição:** O sistema deve permitir consultar registros por período e apresentar comparações descritivas.
+- **Descrição:** O sistema deve permitir consultar registros por período e comparar as médias de sono, estresse e energia do período predefinido com as do período anterior de mesma duração.
 - **Prioridade:** Alta
 - **Requisitos relacionados:** RNF03, RNF04
 

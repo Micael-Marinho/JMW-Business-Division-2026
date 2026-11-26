@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/favicon.svg" alt="Símbolo do MindTrack" width="64" />
+<img src="JMW_logo.jpeg" alt="JMW Business Division" width="130" />
 
 # MindTrack
 
@@ -14,7 +14,19 @@ Projeto acadêmico de **AS63C — Desenvolvimento Ágil** · 2º semestre de 202
 
 O MindTrack é uma plataforma de acompanhamento pessoal do bem-estar. A proposta é criar um espaço simples para registrar o dia, observar a rotina e guardar reflexões, com linguagem respeitosa e controle dos dados pelo próprio usuário.
 
-A aplicação utiliza **React, Vite, Node.js, Express, PostgreSQL e Sequelize**. Cadastro e login usam e-mail e senha, com sessões mantidas pela API e pelo banco do projeto.
+**[Abrir o protótipo do MindTrack](https://micael-marinho.github.io/JMW-Business-Division-2026/?demonstracao=1)**
+
+O público-alvo são adultos que desejam acompanhar a própria rotina. O protótipo abre no navegador com dados fictícios. Experimente registrar um dia, comparar períodos e escrever no diário. Os registros de teste ficam na aba. A implementação com API e PostgreSQL está documentada na seção de desenvolvimento local.
+
+## Documentos da disciplina
+
+| Entrega | Arquivos |
+| --- | --- |
+| Requisitos de usuário | [Funcionais](Requisitos%20de%20Usuário/RF.md) · [Não funcionais](Requisitos%20de%20Usuário/RNF.md) · [Histórias e critérios de aceitação](Requisitos%20de%20Usuário/HistoriasUsuario.md) |
+| Histórias com IA e estimativas | [Registro da atividade com IA](Requisitos%20de%20Usuário/Prompt-Historias-Usuarios.pdf) · [Ata de Planning Poker](Requisitos%20de%20Usuário/Ata_Planning_Poker.md) |
+| Inspeção | [Revisão do MindTrack recebida da Velvet Requiem](Requisitos%20de%20Usuário/Inspecao_Recebida.pdf) |
+| Modelagem | [Projeto do Astah](Requisitos%20de%20Sistema/MindTrack_Modelagem_Conceitual.asta) · [Localizar os três casos descritos](Requisitos%20de%20Sistema/README.md) |
+| Prototipação | [Fluxos e acesso](Prototipação/README.md) |
 
 ## Identificação acadêmica
 
@@ -80,13 +92,12 @@ MindTrack/
 ├── .gitignore
 ├── package.json
 ├── package-lock.json
-├── ATUALIZAR.md
 └── README.md
 ```
 
 O PostgreSQL atende ao modelo de dados do MVP. Não há necessidade de um segundo banco. Nenhum registro pessoal real é pré-carregado.
 
-## Instalação no Windows / VS Code
+## Desenvolvimento local da versão com API (Windows / VS Code)
 
 Requisitos: **Node.js 22.13 ou superior** e PostgreSQL. Abra a pasta raiz no VS Code. Os exemplos usam PowerShell e `npm.cmd` para evitar depender da política de execução de scripts do Windows.
 
@@ -163,7 +174,7 @@ O endereço no navegador deve corresponder a `APP_ORIGIN`. A configuração padr
 
 A API e o front são processos separados. O comando `npm start` não serve o front compilado. Em uma futura implantação, o servidor web deve servir `frontend-dist` e encaminhar `/api` para a API, mantendo os controles de sessão e origem.
 
-## Demonstração em sala
+## Demonstração local da versão com API
 
 1. Apresente a proposta e a identificação do grupo.
 2. Abra **Explorar demonstração** para mostrar o visual e gráficos com dados fictícios identificados.
@@ -172,7 +183,7 @@ A API e o front são processos separados. O comando `npm start` não serve o fro
 5. Escreva no diário, alterne o tema e exporte os registros.
 6. Explique como a API consulta os dados apenas do titular da sessão.
 
-A demonstração fica em memória, não grava no banco e não permite salvar formulários. A conta real demonstra a persistência. Não existe conta administrativa padrão nem tela de leitura de diários de outras pessoas.
+Na versão com API, a demonstração fica em memória, não grava no banco e não permite salvar formulários. A conta real demonstra a persistência. Não existe conta administrativa padrão nem tela de leitura de diários de outras pessoas.
 
 ## Testes e situação da entrega
 

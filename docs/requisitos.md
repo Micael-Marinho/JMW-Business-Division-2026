@@ -1,34 +1,6 @@
-# Requisitos e regras
+# Requisitos e regras de negócio
 
-Os requisitos abaixo vinculam a proposta ao comportamento implementado. A aprovação acadêmica e a homologação pelo grupo permanecem pendentes.
-
-## Requisitos funcionais
-
-| ID   | Requisito                             | Implementação                                      |
-| ---- | ------------------------------------- | -------------------------------------------------- |
-| RF01 | Criar conta e iniciar/encerrar sessão | Express, e-mail/senha e sessão no PostgreSQL       |
-| RF02 | Registrar e editar check-in           | Formulário e API com validação                     |
-| RF03 | Consultar histórico por período       | Períodos predefinidos e datas personalizadas       |
-| RF04 | Apresentar médias e evolução          | Cálculos a partir dos registros; tabela do gráfico |
-| RF05 | Criar, ler, editar e excluir diário   | Registros vinculados ao titular                    |
-| RF06 | Alterar nome e aparência              | Nome na API; preferências no dispositivo           |
-| RF07 | Exportar dados pessoais               | Download JSON                                      |
-| RF08 | Excluir perfil e dados relacionados   | Confirmação textual e exclusão em transação/batch  |
-| RF09 | Mostrar identificação acadêmica       | Página institucional e README                      |
-| RF10 | Apresentar exemplos identificados     | Demonstração em memória, sem gravação              |
-
-## Requisitos não funcionais
-
-| ID    | Requisito                           | Evidência ou limite                                                            |
-| ----- | ----------------------------------- | ------------------------------------------------------------------------------ |
-| RNF01 | Isolar dados por conta              | Filtro pelo usuário da sessão em todas as operações; testes de duas contas     |
-| RNF02 | Proteger senhas na versão local     | scrypt com sal individual; não há senha no armazenamento do navegador          |
-| RNF03 | Adaptar layout a diferentes telas   | Media queries; inspeção em navegador pendente                                  |
-| RNF04 | Dar alternativas acessíveis         | Labels, foco, dialog nativo, tabela e redução de movimento; auditoria pendente |
-| RNF05 | Evitar complexidade sem necessidade | Um banco por ambiente e regras compartilhadas                                  |
-| RNF06 | Informar falhas de forma útil       | API centralizada e mensagens na interface                                      |
-| RNF07 | Manter código verificável           | Migrações, testes e comandos documentados                                      |
-| RNF08 | Minimizar coleta e exposição        | Sem mural público, publicidade, IA ou console de diários                       |
+A especificação acadêmica está em [RF.md](../Requisitos%20de%20Usuário/RF.md) e [RNF.md](../Requisitos%20de%20Usuário/RNF.md). As regras abaixo detalham o comportamento do produto. As regras de autorização e persistência no servidor referem-se à implementação local com API.
 
 ## Regras de negócio
 

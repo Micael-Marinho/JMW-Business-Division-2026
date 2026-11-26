@@ -4,9 +4,9 @@ Este documento é um planejamento. Não descreve sprints, reuniões ou feedbacks
 
 | Iteração proposta          | Objetivo                             | Atividades de referência                                                            | Evidência esperada                                         |
 | -------------------------- | ------------------------------------ | ----------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| 1 — Percurso principal     | Cadastrar e registrar o primeiro dia | Revisar US01/02, instalar PostgreSQL, aplicar migração, validar cadastro e check-in | Primeiro registro persistido e testes de regras            |
-| 2 — Consulta e autorização | Revisitar dados com privacidade      | Validar US03/04, testar duas contas, revisar gráficos e filtros                     | Histórico coerente e bloqueio de acesso cruzado            |
-| 3 — Acabamento e controle  | Preparar demonstração acadêmica      | Revisar US05–08, temas, teclado, exportação, README e logo                          | Roteiro de apresentação executado e limitações registradas |
+| 1 — Percurso principal     | Cadastrar e registrar o primeiro dia | Revisar US01–03, instalar PostgreSQL, aplicar migração, validar cadastro e check-in | Primeiro registro persistido e testes de regras            |
+| 2 — Consulta e autorização | Revisitar dados com privacidade      | Validar US03–05, testar duas contas, revisar gráficos e filtros                     | Histórico coerente e bloqueio de acesso cruzado            |
+| 3 — Acabamento e controle  | Preparar demonstração acadêmica      | Revisar US06–09, temas, teclado, exportação, README e logo                          | Roteiro de apresentação executado e limitações registradas |
 
 O código desta entrega já cobre os três percursos. A proposta serve para revisar, homologar e distribuir a evolução do projeto, sem reconstruir um histórico fictício de execução.
 

@@ -1,3 +1,4 @@
+import groupLogo from "../../JMW_logo.jpeg";
 import { useState } from "react";
 import {
   Button,
@@ -72,8 +73,7 @@ export function About({ standalone, onBack }) {
             </li>
           </ul>
           <p className="subtle">
-            A identidade do MindTrack foi criada para esta interface. A logo
-            original do grupo não foi fornecida nesta entrega.
+            <img src={groupLogo} width="108" height="108" alt="JMW Business Division" />
           </p>
         </article>
         <article className="card prose" id="politica-privacidade">
@@ -99,15 +99,11 @@ export function About({ standalone, onBack }) {
           <h3>Seu controle</h3>
           <p>
             Você pode editar ou excluir registros, exportar uma cópia em JSON e
-            excluir seu perfil com os dados associados nas configurações. Os
-            dados permanecem no banco ativo até você excluí-los.
+            excluir seu perfil com os dados associados nas configurações. {import.meta.env.MODE === "prototype" ? "Os dados de teste ficam no navegador durante a sessão desta aba." : "Os dados permanecem no banco ativo até você excluí-los."}
           </p>
           <h3>Limites da proteção</h3>
           <p>
-            A aplicação verifica o titular em cada consulta. A infraestrutura é
-            operada por provedores de hospedagem; os responsáveis técnicos devem
-            restringir acessos ao banco. A exclusão remove os dados ativos, mas
-            a retenção de eventuais cópias de segurança depende do provedor.
+            {import.meta.env.MODE === "prototype" ? "Esta versão simula contas no navegador. Utilize um nome, um e-mail, uma senha e registros fictícios. Quem tem acesso a esta aba pode inspecionar os dados de teste." : "A aplicação verifica o titular em cada consulta. A exclusão remove os dados ativos. A retenção de cópias de segurança depende do provedor."}
           </p>
           <h3>Antes de uso público</h3>
           <p>
@@ -247,7 +243,7 @@ export function SettingsPage({
           <div className="danger-zone">
             <h3>Excluir meu espaço</h3>
             <p>
-              Remove seu perfil, check-ins e diário do banco ativo. Esta ação
+              Remove seu perfil, check-ins e diário da conta. Esta ação
               não pode ser desfeita pela aplicação.
             </p>
             <Button

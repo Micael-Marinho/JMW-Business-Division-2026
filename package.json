@@ -15,7 +15,8 @@
     "build": "vite build --config frontend/vite.config.js",
     "build:frontend": "vite build --config frontend/vite.config.js",
     "db:migrate": "npm --prefix server run db:migrate",
-    "test": "npm --prefix server test"
+    "test": "npm --prefix server test",
+    "build:pages": "vite build --config frontend/vite.config.js --mode prototype && node frontend/publish-pages.mjs"
   },
   "dependencies": {
     "react": "19.2.6",

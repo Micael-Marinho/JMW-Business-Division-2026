@@ -14,7 +14,10 @@ import {
   AcademicFooter,
 } from "./components/UI";
 import { dateLabel } from "./components/Chart";
-import { api } from "./services/api";
+import { api as serverApi } from "./services/api";
+import { openExample, prototypeApi } from "./services/prototype";
+const prototype = import.meta.env.MODE === "prototype";
+const api = prototype ? prototypeApi : serverApi;
 import { demoRecords } from "./services/demo";
 import { todayISO, validateDiary } from "./domain/wellbeing";
 const navItems = [
@@ -53,9 +56,10 @@ export default function MindTrack() {
     setMobileNav(false);
     setError("");
     const url = new URL(window.location.href);
+    url.searchParams.delete("demonstracao");
     url.searchParams.set("view", next);
     url.hash = "";
-    window.history.pushState({}, "", url);
+    if (url.protocol !== "file:") window.history.pushState({}, "", url);
     window.scrollTo(0, 0);
     setTimeout(() => mainRef.current?.focus(), 0);
   }
@@ -83,11 +87,16 @@ export default function MindTrack() {
     setReduced(read("mindtrack-motion") === "true");
     setContrast(read("mindtrack-contrast") === "true");
     const requested = new URL(window.location.href).searchParams.get("view");
+    if (prototype && new URLSearchParams(location.search).get("demonstracao") === "1") {
+      startDemo();
+      return;
+    }
     if (publicViews.includes(requested)) setView(requested);
     api("session")
       .then((data) => {
         if (data.user) {
           setUser(data.user);
+          setDemo(prototype && data.user.id === "demo");
           setView(
             allowedViews.includes(requested) &&
               !["cadastro", "login"].includes(requested)
@@ -150,6 +159,15 @@ export default function MindTrack() {
     return () => window.removeEventListener("popstate", pop);
   }, [user]);
   function startDemo() {
+    if (prototype) {
+      setUser(openExample().user);
+      setDemo(true);
+      setEditing(null);
+      setDialog(null);
+      loadData();
+      navigate("overview");
+      return;
+    }
     setDemo(true);
     setUser({ id: "demo", name: "Visitante" });
     setRecords(demoRecords());
@@ -164,7 +182,7 @@ export default function MindTrack() {
     navigate("overview");
   }
   function requireReal() {
-    if (demo)
+    if (demo && !prototype)
       throw new Error(
         "Esta é uma demonstração. Saia do modo de exemplo e crie seu espaço para salvar registros.",
       );
@@ -214,7 +232,7 @@ export default function MindTrack() {
     setToast("Seu espaço está pronto.");
   }
   async function logout() {
-    if (!demo) {
+    if (!demo || prototype) {
       try {
         await api("auth/logout", "POST", {});
       } catch (err) {
@@ -253,11 +271,13 @@ export default function MindTrack() {
     if (dialog.kind === "account") {
       await api("profile", "DELETE", { confirm });
       setDialog(null);
+      setDemo(false);
+      setEditing(null);
       setUser(null);
       setRecords([]);
       setDiaries([]);
       navigate("landing");
-      setToast("Seu perfil e os registros foram excluídos do banco ativo.");
+      setToast("Seu perfil e os registros foram excluídos da conta.");
       return;
     }
     await api(`${dialog.kind}/${dialog.record.id}`, "DELETE", {});
@@ -474,15 +494,14 @@ export default function MindTrack() {
             </button>
           </div>
         </header>
-        {demo && (
+        {(demo || prototype) && (
           <div className="demo-banner">
             <span>
               <Icon name="CircleHelp" size={16} />
-              Demonstração · Dados fictícios. Os formulários não salvam neste
-              modo.
+              {prototype ? "Protótipo acadêmico · Use dados fictícios. Os registros ficam nesta aba." : "Demonstração · Dados fictícios. Os formulários não salvam neste modo."}
             </span>
             <button onClick={logout}>
-              Sair do exemplo
+              {demo ? "Sair do exemplo" : "Sair da conta"}
               <Icon name="ArrowRight" size={15} />
             </button>
           </div>
@@ -627,7 +646,7 @@ export default function MindTrack() {
               setReduced={setReduced}
               contrast={contrast}
               setContrast={setContrast}
-              demo={demo}
+              demo={demo && !prototype}
               onUpdate={async (name) => {
                 requireReal();
                 const data = await api("profile", "PATCH", { name });
@@ -666,7 +685,7 @@ function DeleteConfirmation({ kind, onConfirm, onCancel }) {
     <form onSubmit={submit} className="delete-form">
       <p>
         {kind === "account"
-          ? "Seu perfil, check-ins e textos serão removidos do banco ativo. Antes de continuar, você pode exportar uma cópia nas configurações."
+          ? "Seu perfil, check-ins e textos serão removidos da conta. Antes de continuar, você pode exportar uma cópia nas configurações."
           : "Este registro será removido. Você não poderá recuperá-lo pela aplicação."}
       </p>
       {kind === "account" && (

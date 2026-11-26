@@ -1,5 +1,7 @@
 # Arquitetura
 
+O [protótipo estático](../Prototipação/README.md) executa no navegador com dados fictícios na aba. A arquitetura abaixo descreve a versão local com API.
+
 O projeto separa interface, API e persistência. O front React/Vite de `frontend/` e `src/` faz chamadas HTTP para a API Express de `server/`. A API usa Sequelize para acessar PostgreSQL.
 
 As validações e cálculos de `src/domain/wellbeing.js` são compartilhados. O navegador valida para orientar o preenchimento; a API valida novamente porque não pode confiar nos dados enviados pelo cliente.

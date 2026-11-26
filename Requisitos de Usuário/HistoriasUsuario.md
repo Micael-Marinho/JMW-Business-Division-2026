@@ -1,11 +1,26 @@
 # Histórias de Usuário — MindTrack
 
+| História | Story Points |
+| --- | ---: |
+| US01 | 3 |
+| US02 | 3 |
+| US03 | 5 |
+| US04 | 5 |
+| US05 | 8 |
+| US06 | 5 |
+| US07 | 3 |
+| US08 | 8 |
+| US09 | 2 |
+| **Total** | **42** |
+
+As estimativas da [ata de Planning Poker](Ata_Planning_Poker.md) foram definidas após o exercício de geração com IA. A US05 passou de 5 pontos no PDF da atividade para 8 pontos na estimativa do grupo.
+
 ## US01 — Criar conta
 - **História:** Como novo usuário, quero criar uma conta utilizando e-mail e senha, para acessar o MindTrack e acompanhar meu bem-estar.
 - **Critérios de aceitação:**
-  - O sistema deve permitir informar e-mail e senha no cadastro.
-  - O sistema deve validar se o e-mail possui formato válido e se a senha atende aos critérios mínimos de segurança definidos.
-  - Quando os dados atenderem às regras de validação, o sistema deve criar a conta e disponibilizá-la para autenticação.
+  - O cadastro deve solicitar nome de 2 a 80 caracteres, e-mail, senha e aceite dos termos.
+  - O sistema deve validar se o e-mail possui formato válido e se a senha tem entre 10 e 128 caracteres.
+  - Quando os dados atenderem às regras de validação, o sistema deve criar a conta e iniciar a sessão, abrindo o painel vazio.
   - Quando os dados não atenderem às regras de validação, o sistema deve impedir o cadastro e indicar o campo que precisa ser corrigido.
   - O sistema deve impedir o cadastro de um e-mail que já esteja associado a outra conta.
   - A senha não deve ser armazenada em texto puro.
@@ -32,10 +47,11 @@
   - O formulário deve permitir registrar obrigatoriamente humor, estresse, qualidade do sono e energia e disposição, utilizando escalas de 1 a 5.
   - O indicador de humor deve apresentar representações de expressões faciais para os valores da escala.
   - Os indicadores de estresse, qualidade do sono e energia e disposição devem apresentar escalas numéricas sem representações faciais.
-  - O formulário deve permitir informar opcionalmente a quantidade de minutos dedicados à atividade física, aceitando apenas valores inteiros e não negativos.
+  - O formulário deve permitir informar opcionalmente a quantidade de minutos dedicados à atividade física, aceitando valores inteiros de 0 a 1.440.
   - O formulário deve disponibilizar um campo opcional de texto livre para observações pessoais.
   - O sistema deve validar o preenchimento dos campos obrigatórios e os valores informados.
   - Após salvar com sucesso, o registro deve ficar associado à conta autenticada e não deve aparecer para outra conta.
+  - Cada conta pode registrar um check-in por data, de 01/01/2000 até hoje. Observações aceitam até 2.000 caracteres. Um registro existente pode ser editado no histórico.
   - O sistema deve confirmar o salvamento bem-sucedido e informar quando houver falha.
 - **Prioridade:** Alta
 - **Story Points:** 5
@@ -44,7 +60,7 @@
 ## US04 — Visualizar meu painel
 - **História:** Como usuário, quero visualizar um painel com resumos dos meus registros, para observar informações recentes sobre meu bem-estar.
 - **Critérios de aceitação:**
-  - O painel deve apresentar médias, humor mais recente e registros recentes disponíveis.
+  - O painel deve apresentar médias de sono, estresse e energia nos últimos 7, 14, 30 ou 90 dias (14 por padrão). O último humor e os três registros mais recentes consideram todo o histórico.
   - As informações exibidas devem corresponder exclusivamente aos registros do usuário autenticado.
   - Quando o usuário ainda não possuir registros, o sistema deve apresentar uma mensagem informativa indicando a ausência de dados.
   - O painel deve atualizar as informações exibidas conforme novos registros forem realizados.
@@ -58,6 +74,7 @@
   - O usuário deve poder selecionar um período para consulta.
   - O sistema deve apresentar os registros da conta autenticada correspondentes ao período selecionado.
   - Quando não existirem registros no período selecionado, o sistema deve apresentar uma mensagem informativa indicando a ausência de dados.
+  - Nos períodos predefinidos, devem ser comparadas as médias de sono, estresse e energia com os dias imediatamente anteriores de mesma duração. O intervalo personalizado filtra os registros exibidos.
   - As comparações devem identificar o período consultado e apresentar informações descritivas, sem diagnósticos ou conclusões clínicas automáticas.
   - Quando os dados forem apresentados em gráficos, deve existir uma alternativa de consulta em tabela.
 - **Prioridade:** Alta
@@ -79,7 +96,7 @@
 ## US07 — Personalizar a aparência
 - **História:** Como usuário, quero escolher as preferências visuais da interface, para utilizar o sistema de forma mais confortável.
 - **Critérios de aceitação:**
-  - O sistema deve oferecer temas claro, escuro e automático.
+  - O sistema deve oferecer temas claro, escuro e automático. As preferências visuais devem ser mantidas nos próximos acessos pelo mesmo navegador.
   - Deve oferecer opções de contraste aumentado e movimento reduzido, e a interface deve refletir a opção selecionada.
 - **Prioridade:** Média
 - **Story Points:** 3

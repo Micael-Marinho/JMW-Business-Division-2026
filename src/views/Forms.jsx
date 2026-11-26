@@ -312,6 +312,7 @@ export function AuthPage({ kind, onSubmit, onBack, onSwitch, onPrivacy }) {
               ? "Preencha o essencial. O resto, você descobre no seu tempo."
               : "Entre para reencontrar seus registros."}
           </p>
+          {import.meta.env.MODE === "prototype" && <p>Use e-mail e senha fictícios. As contas de teste ficam nesta aba do navegador.</p>}
           <form onSubmit={submit}>
             {isRegister && (
               <label htmlFor="auth-name">
