@@ -18,6 +18,12 @@ O MindTrack é uma plataforma de acompanhamento pessoal do bem-estar. A proposta
 
 O público-alvo são adultos que desejam acompanhar a própria rotina. O protótipo abre no navegador com dados fictícios. Experimente registrar um dia, comparar períodos e escrever no diário. Os registros de teste ficam na aba. A implementação com API e PostgreSQL está documentada na seção de desenvolvimento local.
 
+## Apresentação do Projeto
+
+Confira o vídeo de apresentação do MindTrack, com uma demonstração do projeto e suas principais funcionalidades.
+
+[Assistir à apresentação do MindTrack no YouTube](https://youtu.be/07xqg4PVHU4)
+
 ## Gerenciamento do projeto
 
 As atividades do MindTrack foram organizadas no GitHub Projects, com acompanhamento das tarefas, definição de prioridades, responsáveis e status de desenvolvimento.
